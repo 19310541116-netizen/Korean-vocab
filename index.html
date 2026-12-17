@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F6F4F0">
+<title>韩语单词</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ 首页 ============ -->
+  <section class="view active" id="view-home">
+    <div class="home-top">
+      <div class="searchrow">
+        <button class="searchbox" id="open-list">
+          <span style="color:#B6B1A8">🔍</span>
+          <span id="search-hint" style="color:#B6B1A8;font-size:14px">搜索韩语单词或中文释义</span>
+        </button>
+        <button class="bell" id="bell-btn" aria-label="设置">🔔</button>
+      </div>
+    </div>
+
+    <div class="card bookcard">
+      <div class="cover" id="book-cover">TOPIK</div>
+      <div class="book-meta">
+        <div class="book-name" id="book-name">加载中…</div>
+        <div class="book-src" id="book-src"></div>
+        <div class="book-progress">
+          <div class="mini-bar"><i id="book-bar" style="width:0%"></i></div>
+          <div class="mini-count" id="book-count">0/0 词</div>
+        </div>
+        <div class="book-actions">
+          <button class="chip-btn" id="btn-switch-book">⇄ 切换词库</button>
+          <button class="chip-btn" id="btn-open-list">☰ 查看词表</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card overview">
+      <div class="overview-head">
+        <b>学习概览</b>
+        <span class="link" id="ov-export">导出备份</span>
+      </div>
+      <div class="overview-grid">
+        <div class="ov-item"><div class="n" id="ov-streak">0天</div><div class="l">累计打卡</div></div>
+        <div class="ov-item"><div class="n" id="ov-new">0词</div><div class="l">今日新学</div></div>
+        <div class="ov-item"><div class="n" id="ov-review">0词</div><div class="l">今日复习</div></div>
+        <div class="ov-item"><div class="n" id="ov-min">0分钟</div><div class="l">今日学习</div></div>
+      </div>
+    </div>
+
+    <div class="card plan">
+      <div class="plan-head">
+        <b>今日计划</b>
+        <span class="link" id="plan-settings">设置 ›</span>
+      </div>
+      <div class="plan-nums">
+        <div class="plan-num">
+          <div class="l">待学习</div>
+          <div class="v"><span id="plan-new">0</span><small>词</small></div>
+        </div>
+        <div class="plan-divider"></div>
+        <div class="plan-num">
+          <div class="l">待复习</div>
+          <div class="v"><span id="plan-review">0</span><small>词</small></div>
+        </div>
+      </div>
+      <div class="plan-actions">
+        <button class="btn btn-ghost" id="btn-learn">学习新词</button>
+        <button class="btn btn-primary" id="btn-review">复习单词</button>
+      </div>
+    </div>
+
+    <div style="height:8px"></div>
+  </section>
+
+  <!-- ============ 学习页 ============ -->
+  <section class="view" id="view-study">
+    <div class="study">
+      <div class="study-top">
+        <button class="icon-btn" id="st-back">‹</button>
+        <div class="count" id="st-count">1/30</div>
+        <button class="icon-btn" id="st-speak">🔊</button>
+      </div>
+
+      <div class="word-area">
+        <div id="st-front">
+          <div class="front-ex" id="stf-ex" style="display:none">
+            <button class="speaker sm" id="stf-ex-speak" aria-label="朗读例句">🔊</button>
+            <div class="txt">
+              <div class="ko" id="stf-ex-ko"></div>
+            </div>
+          </div>
+
+          <div class="front-main">
+            <div class="roman" id="st-roman"></div>
+            <div class="word-big" id="st-word">—</div>
+            <button class="pron-btn" id="stf-pron">🔊 听发音</button>
+            <div class="hint">先回忆，再作答</div>
+          </div>
+
+          <button class="reveal" id="stf-reveal">查看词义</button>
+        </div>
+
+        <div id="st-detail" style="display:none">
+
+          <div class="sec card">
+            <div class="chips">
+              <span class="tag t1" id="dt-booktag">TOPIK</span>
+              <span class="tag" id="dt-bookname"></span>
+              <span class="tag" id="dt-cat" style="display:none"></span>
+              <button class="star" id="dt-star" aria-label="收藏">☆</button>
+            </div>
+            <div class="word-big" id="dt-word">—</div>
+            <div class="pron"><span id="dt-roman"></span><span class="ipa" id="dt-ipa"></span></div>
+            <div class="posline"><span class="pos-chip" id="dt-pos"></span></div>
+            <div class="meaning" id="dt-cn"></div>
+            <div class="statusline" id="dt-status"></div>
+            <button class="speaker" id="dt-speak" aria-label="朗读">🔊</button>
+          </div>
+
+          <div class="sec card" id="dt-ex-block">
+            <div class="sec-head">💬 例句</div>
+            <div id="dt-examples"></div>
+          </div>
+
+          <div class="sec card" id="dt-family-block" style="display:none">
+            <div class="sec-head">🌱 扩展词</div>
+            <div class="famlist" id="dt-family"></div>
+          </div>
+
+          <div class="sec card" id="dt-particle-block" style="display:none">
+            <div class="sec-head">🔧 助词用法</div>
+            <div class="partlist" id="dt-particles"></div>
+          </div>
+
+          <div class="sec card" id="dt-mnemonic-block" style="display:none">
+            <div class="sec-head">🧠 记忆解析</div>
+            <p class="note" id="dt-mnemonic"></p>
+          </div>
+
+          <div class="sec card" id="dt-analysis-block" style="display:none">
+            <div class="sec-head">📝 解析</div>
+            <div id="dt-analysis"></div>
+          </div>
+
+          <div class="sec card" id="dt-related-block" style="display:none">
+            <div class="sec-head">🔗 联想词</div>
+            <div class="rellist" id="dt-related"></div>
+          </div>
+
+          <div class="sec card" id="dt-coll-block" style="display:none">
+            <div class="sec-head">🔗 固定搭配</div>
+            <ul class="dotlist" id="dt-coll"></ul>
+          </div>
+
+          <div class="duo" id="dt-rel-block" style="display:none">
+            <div class="sec card near" id="dt-syn-block" style="display:none">
+              <div class="sec-head">😊 近义词</div>
+              <div id="dt-syn"></div>
+            </div>
+            <div class="sec card anti" id="dt-ant-block" style="display:none">
+              <div class="sec-head">😣 反义词</div>
+              <div id="dt-ant"></div>
+            </div>
+          </div>
+
+          <div class="sec card" id="dt-spoken-block" style="display:none">
+            <div class="sec-head">👄 口语表达</div>
+            <div id="dt-spoken"></div>
+          </div>
+
+          <div class="sec card" id="dt-culture-block" style="display:none">
+            <div class="sec-head">✨ 文化小贴士</div>
+            <p class="note" id="dt-culture"></p>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="study-bottom" id="st-bottom-front">
+        <button class="btn btn-ghost" id="btn-unknown">😞 不认识</button>
+        <button class="btn btn-ghost" id="btn-fuzzy">😐 模糊</button>
+        <button class="btn btn-primary" id="btn-know">😊 认识</button>
+      </div>
+      <div class="study-bottom" id="st-bottom-detail" style="display:none">
+        <button class="btn btn-primary" id="btn-next">下一个</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 选择题页 ============ -->
+  <section class="view" id="view-quiz">
+    <div class="study">
+      <div class="study-top">
+        <button class="icon-btn" id="qz-back">‹</button>
+        <div class="count" id="qz-count">1/30</div>
+        <div style="width:36px"></div>
+      </div>
+      <div class="word-area">
+        <div class="roman" id="qz-roman"></div>
+        <div class="word-big" id="qz-word">—</div>
+        <div class="quiz-example" id="qz-example"></div>
+        <div class="options" id="qz-options"></div>
+      </div>
+      <div class="study-bottom">
+        <button class="btn btn-ghost" id="qz-unknown">不认识</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 词表页 ============ -->
+  <section class="view" id="view-list">
+    <div class="list-top">
+      <button class="icon-btn" id="ls-back">‹</button>
+      <input class="list-search" id="ls-input" placeholder="搜索单词或释义">
+    </div>
+    <div class="pad" id="ls-body" style="padding-bottom:24px"></div>
+  </section>
+
+  <!-- ============ 完成页 ============ -->
+  <section class="view" id="view-done">
+    <div class="done">
+      <div class="big">🎉</div>
+      <h2>今天的量完成了</h2>
+      <p id="done-text"></p>
+      <button class="btn btn-primary" id="done-btn" style="min-width:200px">回到首页</button>
+    </div>
+  </section>
+
+  <!-- ============ 错误页 ============ -->
+  <section class="view" id="view-error">
+    <div class="error">
+      <h2>没有加载到词书</h2>
+      <p>页面里没有找到任何词书数据，说明 <code>books/*.js</code> 没被引入。</p>
+      <p>检查 <code>index.html</code> 底部，是否在 <code>js/app.js</code> 之前有一句：</p>
+      <code>&lt;script src="books/xxx.js"&gt;&lt;/script&gt;</code>
+      <p>每加一本词书，都要在这里补一行 script 标签，顺序不能反。</p>
+    </div>
+  </section>
+
+  <!-- ============ 听力 ============ -->
+  <section class="view" id="view-listen">
+    <div class="page-head">
+      <h2>听力</h2>
+      <p>选一组词，闭着眼睛听</p>
+    </div>
+    <div class="pad" id="listen-body" style="padding-bottom:24px"></div>
+  </section>
+
+  <!-- ============ 口语 ============ -->
+  <section class="view" id="view-speak">
+    <div class="page-head">
+      <h2>口语</h2>
+      <p>常用口语 · 一句一句跟读</p>
+    </div>
+    <div class="pad" id="speak-body" style="padding-bottom:24px"></div>
+  </section>
+
+  <!-- ============ 我的 ============ -->
+  <section class="view" id="view-me">
+    <div class="page-head">
+      <h2>我的</h2>
+    </div>
+    <div class="pad" id="me-body" style="padding-bottom:24px"></div>
+  </section>
+
+  <nav class="tabbar" id="main-tabbar">
+    <button class="tab active" data-view="home"><span class="ico">📖</span>学习</button>
+    <button class="tab" data-view="listen"><span class="ico">🎧</span>听力</button>
+    <button class="tab" data-view="speak"><span class="ico">🎬</span>口语</button>
+    <button class="tab" data-view="me"><span class="ico">👤</span>我的</button>
+  </nav>
+
+</div>
+
+<!-- 切换词库 -->
+<div class="sheet-mask" id="sheet-books">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="link" id="books-cancel">取消</span>
+      <b>切换词库</b>
+      <span class="link save" id="books-close">完成</span>
+    </div>
+    <div id="books-body"></div>
+
+    <div class="field" style="border-bottom:0">
+      <span class="k">＋ 导入在线词书</span>
+      <button class="chip-btn" id="btn-add-online">输入链接</button>
+    </div>
+    <div id="online-form" style="display:none">
+      <input class="list-search" id="online-url" placeholder="粘贴词书链接（.js 或 .json）" style="width:100%">
+      <button class="btn btn-primary" id="btn-online-ok" style="width:100%;margin-top:10px;padding:11px;font-size:14px">添加</button>
+      <p class="note" style="margin-top:10px">文件格式与 books/*.js 一致。添加后记在本机，下次打开自动加载。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 设置 -->
+<div class="sheet-mask" id="sheet-settings">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="link" id="set-cancel">取消</span>
+      <b>设置</b>
+      <span class="link save" id="set-close">完成</span>
+    </div>
+    <div class="field">
+      <span class="k">每日新词上限</span>
+      <select id="set-daily">
+        <option value="10">10 词</option>
+        <option value="20">20 词</option>
+        <option value="30">30 词</option>
+        <option value="50">50 词</option>
+        <option value="100">100 词</option>
+      </select>
+    </div>
+    <div class="field">
+      <span class="k">每日复习上限</span>
+      <select id="set-review">
+        <option value="50">50 词</option>
+        <option value="100">100 词</option>
+        <option value="200">200 词</option>
+        <option value="9999">不限</option>
+      </select>
+    </div>
+    <p style="font-size:12px;color:#9C968B;line-height:1.8;padding:12px 4px 0">
+      进度只保存在这台设备的浏览器里。换设备或清理浏览器数据会丢失，
+      可以在首页点「导出备份」保存一份 JSON。
+    </p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="books/yanshi1.js"></script>
+<script src="books/yanshi2.js"></script>
+<script src="books/topik.js"></script>
+<script src="books/demo.js"></script>
+<script src="data/phrases.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
