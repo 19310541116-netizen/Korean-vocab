@@ -486,6 +486,7 @@
   }
 
   function closeDetail() {
+    if (session && session.answered) return;
     var sheet = document.getElementById('st-detail');
     sheet.classList.remove('show');
     document.getElementById('dt-mask').classList.remove('show');
@@ -1448,6 +1449,8 @@
     });
     document.getElementById('stf-reveal').addEventListener('click', revealDetail);
     document.getElementById('st-front').addEventListener('click', revealDetail);
+    var wa = document.querySelector('.word-area');
+    if (wa) wa.addEventListener('click', revealDetail);
 
     // 底部弹层：点遮罩关闭 + 下滑关闭
     document.getElementById('dt-mask').addEventListener('click', closeDetail);
