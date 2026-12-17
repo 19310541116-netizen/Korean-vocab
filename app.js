@@ -284,7 +284,11 @@
     }
 
     document.getElementById('st-front').style.display = 'block';
-    document.getElementById('st-detail').style.display = 'none';
+    var sheetEl = document.getElementById('st-detail');
+    sheetEl.classList.remove('show');
+    sheetEl.style.transform = '';
+    sheetEl.style.display = 'none';
+    document.getElementById('dt-mask').classList.remove('show');
     document.getElementById('st-bottom-front').style.display = 'flex';
     document.getElementById('st-bottom-detail').style.display = 'none';
     showView('study');
@@ -412,7 +416,13 @@
     showView('study');
 
     document.getElementById('st-front').style.display = 'none';
-    document.getElementById('st-detail').style.display = 'block';
+    var sheet = document.getElementById('st-detail');
+    sheet.style.display = 'block';
+    sheet.scrollTop = 0;
+    sheet.style.transform = '';
+    void sheet.offsetHeight;
+    sheet.classList.add('show');
+    document.getElementById('dt-mask').classList.add('show');
 
     document.getElementById('dt-booktag').textContent = book.short || book.name;
     document.getElementById('dt-bookname').textContent = '词库: ' + book.name;
@@ -473,6 +483,20 @@
   function revealDetail() {
     if (!session || session.stage !== 'front') return;
     showDetail(false);
+  }
+
+  function closeDetail() {
+    var sheet = document.getElementById('st-detail');
+    sheet.classList.remove('show');
+    document.getElementById('dt-mask').classList.remove('show');
+    setTimeout(function () {
+      sheet.style.display = 'none';
+      sheet.style.transform = '';
+      if (session && session.stage === 'detail' && !session.answered) {
+        session.stage = 'front';
+        document.getElementById('st-front').style.display = 'block';
+      }
+    }, 300);
   }
 
   function renderStatus(w) {
@@ -1424,6 +1448,32 @@
     });
     document.getElementById('stf-reveal').addEventListener('click', revealDetail);
     document.getElementById('st-front').addEventListener('click', revealDetail);
+
+    // 底部弹层：点遮罩关闭 + 下滑关闭
+    document.getElementById('dt-mask').addEventListener('click', closeDetail);
+    (function () {
+      var sheet = document.getElementById('st-detail');
+      var startY = 0, dy = 0, dragging = false;
+      sheet.addEventListener('touchstart', function (e) {
+        if (sheet.scrollTop > 0) return;
+        dragging = true;
+        dy = 0;
+        startY = e.touches[0].clientY;
+        sheet.style.transition = 'none';
+      }, { passive: true });
+      sheet.addEventListener('touchmove', function (e) {
+        if (!dragging) return;
+        dy = e.touches[0].clientY - startY;
+        if (dy > 0) sheet.style.transform = 'translateY(' + dy + 'px)';
+      }, { passive: true });
+      sheet.addEventListener('touchend', function () {
+        if (!dragging) return;
+        dragging = false;
+        sheet.style.transition = '';
+        sheet.style.transform = '';
+        if (dy > 110) closeDetail();
+      });
+    })();
     document.getElementById('stf-pron').addEventListener('click', function (e) {
       e.stopPropagation();
       if (session) speak(currentWord().word);
