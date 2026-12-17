@@ -402,6 +402,8 @@ body[data-lang="en-US"] .word-big { font-size: 36px; }
 .front-main .roman { text-align: center; }
 .front-main .word-big { text-align: center; }
 
+#st-front { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
 .pron-btn {
   margin-top: 14px; border: 0; cursor: pointer;
   background: var(--accent-soft); color: var(--accent-strong);

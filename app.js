@@ -1423,6 +1423,7 @@
       showDetail();
     });
     document.getElementById('stf-reveal').addEventListener('click', revealDetail);
+    document.getElementById('st-front').addEventListener('click', revealDetail);
     document.getElementById('stf-pron').addEventListener('click', function (e) {
       e.stopPropagation();
       if (session) speak(currentWord().word);
