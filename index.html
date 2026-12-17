@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#F6F4F0">
 <title>韩语单词</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -239,7 +239,7 @@
       <h2>没有加载到词书</h2>
       <p>页面里没有找到任何词书数据，说明 <code>books/*.js</code> 没被引入。</p>
       <p>检查 <code>index.html</code> 底部，是否在 <code>js/app.js</code> 之前有一句：</p>
-      <code>&lt;script src="books/xxx.js"&gt;&lt;/script&gt;</code>
+      <code>&lt;script src="xxx.js"&gt;&lt;/script&gt;</code>
       <p>每加一本词书，都要在这里补一行 script 标签，顺序不能反。</p>
     </div>
   </section>
@@ -337,11 +337,11 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="books/yanshi1.js"></script>
-<script src="books/yanshi2.js"></script>
-<script src="books/topik.js"></script>
-<script src="books/demo.js"></script>
-<script src="data/phrases.js"></script>
-<script src="js/app.js"></script>
+<script src="yanshi1.js"></script>
+<script src="yanshi2.js"></script>
+<script src="topik.js"></script>
+<script src="demo.js"></script>
+<script src="phrases.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
